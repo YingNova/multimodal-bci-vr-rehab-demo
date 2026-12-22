@@ -14,26 +14,52 @@
 
 ![康复训练页包含训练前记录和五个训练入口](media/app-training.jpg)
 
-**五项训练 · 游戏实景**
+### 四个独立训练游戏
 
-| 大臂时钟 | 前臂旋前旋后 |
+| 大臂时钟 · 四季天空时钟 | 前臂旋前旋后 · 星光舞台 |
 | --- | --- |
-| ![大臂时钟的目标刻度、镜像骨架和动作完成提示](media/arm.jpg) | ![前臂旋前旋后的星光舞台和方向进度条](media/forearm.jpg) |
-| 侧抬上臂对准时钟刻度，按提示保持和放下。 | 翻转左侧或右侧前臂，观察方向识别与保持进度。 |
-| **对指康复** | **脑机注意力与头动康复** |
-| ![星光灯塔的目标手指和对指保持提示](media/hand.jpg) | ![星空航行的飞船、隧道与目标环](media/brain.jpg) |
-| 在星光灯塔场景练习拇指对指、握拳和张开。 | 在星空航行中使用注意力和头动控制飞船。 |
-| **多模态融合康复** | |
-| ![多模态融合训练的夏日雨林场景](media/fusion.jpg) | 在同一轮训练中切换上肢动作、注意力和头动环节。图为夏日雨林场景，视频还展示深海破浪。 |
+| ![大臂时钟春季场景，骨架对准目标刻度后得分](media/game-screenshots/arm-spring.jpg) | ![星光舞台的手部骨架、目标方向和保持进度](media/game-screenshots/forearm-stage.jpg) |
+| 侧抬上臂对准目标刻度，按画面提示保持和放下。 | 按提示翻转前臂，查看当前识别方向和保持进度。 |
+| **对指康复 · 星光灯塔** | **脑机注意力与头动康复 · 春日草地** |
+| ![星光灯塔中的中指对指提示、手部预览和训练明细](media/game-screenshots/hand-lighthouse.jpg) | ![春日草地的头动躲避任务和头环状态](media/game-screenshots/bci-meadow.jpg) |
+| 按目标手指完成对指，配合握拳与张开动作。 | 在航行场景中使用注意力和头动完成躲避、穿环等任务。 |
+
+<details>
+<summary>查看更多大臂时钟与脑机航行场景</summary>
+
+| 大臂时钟 · 夏天 | 大臂时钟 · 秋天 |
+| --- | --- |
+| ![夏天场景的 60 度目标和保持条](media/game-screenshots/arm-summer.jpg) | ![秋天场景的右臂活动范围目标](media/game-screenshots/arm-autumn.jpg) |
+| **大臂时钟 · 冬天** | **脑机航行 · 秋季星空** |
+| ![冬天场景的左臂活动范围目标](media/game-screenshots/arm-winter.jpg) | ![秋季星空的飞船穿环与头环状态](media/game-screenshots/bci-starry.jpg) |
+| **脑机航行 · 春季浅青海湾** | **脑机航行 · 夏日雨林** |
+| ![春季浅青海湾的浮标航道](media/game-screenshots/bci-bay.jpg) | ![夏日雨林的飞行画面和头环状态](media/game-screenshots/bci-rainforest.jpg) |
+
+</details>
+
+### 多模态融合康复
+
+星空航行的靠星环节将头环注意力输入与前臂旋前、旋后结合。画面可同时呈现头环状态、手部骨架及动作提示。
+
+| 靠星环节 | 前臂旋前提示 |
+| --- | --- |
+| ![融合游戏中的星空靠星环节和手势画面](media/game-screenshots/fusion-approach.jpg) | ![融合游戏中的手部骨架和左手旋前提示](media/game-screenshots/fusion-palm.jpg) |
 
 ## 演示视频
 
-| 视频 | 时长 | 画面内容 |
-| --- | ---: | --- |
-| [桌面 APP 演示](https://raw.githubusercontent.com/YingNova/multimodal-bci-vr-rehab-demo/main/media/APP-demo.mp4) | 29 秒 | 登录、选择训练项目、前臂旋转、对指示范 |
-| [康复游戏演示](https://raw.githubusercontent.com/YingNova/multimodal-bci-vr-rehab-demo/main/media/game-demo.mp4) | 47 秒 | 大臂时钟、星空航行、夏日雨林、星光灯塔、深海破浪 |
+点击播放器上的播放按钮即可在线看。
 
-视频选取了任务操作与游戏画面，使用演示账号、裁切后的游戏画面和静音片段。截图可直接在本页浏览。
+### 桌面 APP 演示 · 29 秒
+
+登录、选择训练项目、前臂旋转与对指示范。
+
+https://github.com/user-attachments/assets/765cd917-97b1-40c8-932d-5c9057a4ff84
+
+### 康复游戏演示 · 47 秒
+
+大臂时钟、星空航行、夏日雨林、星光灯塔与深海破浪。
+
+https://github.com/user-attachments/assets/a111d015-87f8-4511-97eb-310dc590f2ca
 
 ## 系统架构
 
