@@ -1,63 +1,58 @@
-# 康游智创 · 脑卒中上肢康复公开演示
+# 康游智创 · 脑卒中上肢康复训练平台
 
 **Multimodal BCI-Integrated VR System for Post-Stroke Upper-Limb Rehabilitation**
 
 康游智创是一套面向脑卒中上肢训练的桌面应用和交互游戏原型。系统把抬臂、翻转前臂、对指与握放等动作融入 Unity 场景，并结合头环信号和头动输入设计注意力训练。桌面应用用于选择任务、记录训练前信息和回看训练结果。
 
-**[下载单机体验安装包 · 1.2.0](https://github.com/YingNova/multimodal-bci-vr-rehab-demo/releases/download/v1.2.0-demo/Kangyou-Preview-Setup-1.2.0-x64.exe)　·　[下载免安装 APP · 2.14.2](https://github.com/YingNova/multimodal-bci-vr-rehab-demo/releases/download/v1.2.0-demo/Kangyou-Preview-APP-2.14.2-x64.zip)**
+**[下载 Windows 单机版 1.2.0 · 约 530 MB](https://github.com/YingNova/multimodal-bci-vr-rehab-demo/releases/download/v1.2.0/Kangyou-Standalone-1.2.0-x64.exe)**　·　[查看全部发布文件](https://github.com/YingNova/multimodal-bci-vr-rehab-demo/releases/tag/v1.2.0)
 
-[五款独立游戏](#独立游戏) · [原型截图](#界面截图) · [演示视频](#演示视频) · [示例代码与 SQL](#代码与-sql) · [运行数据示例](#运行数据示例)
+安装包已包含桌面应用、SQLite 本地数据库和 **5 款原版 Unity 游戏**。完整安装只需下载这一个 EXE。
 
-## 公开体验版
+[安装与使用](#安装与使用) · [单独下载游戏](#单独下载游戏) · [界面截图](#界面截图) · [演示视频](#演示视频) · [系统架构](#系统架构) · [代码与 SQL](#代码与-sql)
 
-![公开体验版游戏中心](media/preview/home.png)
+## 安装与使用
 
-下载后使用鼠标或键盘模拟输入。体验程序独立运行，无需头环、摄像头、Python 或 MySQL。它没有临床账号、真实脑电分析或设备采集服务。页面下方保留完整原型的实拍截图和视频，供了解真实设备的交互流程。
-
-1. **选择版本**　Windows 10 / 11 x64，需 .NET Framework 4.8。安装版可自行选择位置。免安装版请先完整解压，保留五个游戏和主程序的相对位置。
-2. **进入体验**　运行 `Kangyou-Preview.exe`，可直接开始游戏，或回答 10 道偏好题设置每轮 6 至 12 项任务。成绩在关闭体验中心后清除。
-3. **查看记录**　打开「演示档案」，切换 8 个虚构编号，对比 48 场模拟结果。问卷和游戏成绩仅供交互演示。
-4. **核验下载**　文件未签名。可用 PowerShell 的 `Get-FileHash` 命令计算文件摘要，与[本版 SHA-256 清单](checksums/SHA256SUMS-v1.2.0-demo.txt)核对。[查看全部发布附件](https://github.com/YingNova/multimodal-bci-vr-rehab-demo/releases/tag/v1.2.0-demo)。
-
-| 偏好问卷结果 | 模拟训练记录 |
-| --- | --- |
-| ![轮数设置与推荐项目](media/preview/result.png) | ![模拟结果柱状图](media/preview/cases.png) |
-
-### 独立游戏
-
-只体验单项时，直接下载对应的 EXE。点击选项或按数字键 1–4 作答，按空格切换自动演示，按 Esc 退出，完成一轮后按 R 重玩。
-
-| 体验项目 | 任务 | 独立下载 |
-| --- | --- | --- |
-| 大臂时钟 | 识别从 6 点方向抬起的角度 | [SkyClock.exe](https://github.com/YingNova/multimodal-bci-vr-rehab-demo/releases/download/v1.2.0-demo/SkyClock.exe) |
-| 前臂旋前旋后 | 根据掌心提示选择方向 | [Forearm.exe](https://github.com/YingNova/multimodal-bci-vr-rehab-demo/releases/download/v1.2.0-demo/Forearm.exe) |
-| 对指康复 | 选择亮灯对应的手指 | [Fingers.exe](https://github.com/YingNova/multimodal-bci-vr-rehab-demo/releases/download/v1.2.0-demo/Fingers.exe) |
-| 注意力与头动 | 找到光环所在的航道 | [Flight.exe](https://github.com/YingNova/multimodal-bci-vr-rehab-demo/releases/download/v1.2.0-demo/Flight.exe) |
-| 多模态融合 | 轮流完成四种任务 | [Fusion.exe](https://github.com/YingNova/multimodal-bci-vr-rehab-demo/releases/download/v1.2.0-demo/Fusion.exe) |
+1. **准备环境**　使用 Windows 10 / 11 x64 和 .NET Framework 4.8，建议预留 3 GB 空间。无需另装 Unity 编辑器、Python 或 MySQL。
+2. **选择位置**　退出旧版和游戏，运行 `Kangyou-Standalone-1.2.0-x64.exe`。点击「浏览」选择文件夹，核对实际安装路径后点击「开始安装」。
+3. **注册登录**　打开「康游智创单机版」，首次使用时选择患者或医生注册。已有本机单机账号可直接登录。
 
 <details>
-<summary>展开查看五款可下载体验游戏的实际画面</summary>
+<summary>查看安装界面、升级与校验方法</summary>
 
-| 天空时钟 | 旋转舞台 |
-| --- | --- |
-| ![大臂角度选择](media/preview/SkyClock.png) | ![前臂方向](media/preview/Forearm.png) |
-| ![指尖灯塔](media/preview/Fingers.png) | ![星空航行](media/preview/Flight.png) |
+![安装器中选择安装位置并确认最终目录](media/preview/setup-120.png)
 
-![四季接力](media/preview/Fusion.png)
+- 例如选择 `E:\康复训练`，程序安装到 `E:\康复训练\KangyouBCI`。原位置可直接更新。换位置后会保留旧程序，请使用新快捷方式启动。
+- 同一 Windows 用户的单机数据保存在 `%LOCALAPPDATA%\KangyouBCI\Standalone\Data`。升级前请退出程序并备份整个 Data 文件夹。本地训练库未加密，请勿公开分享。
+- 安装包未签名。在下载文件夹打开 PowerShell，运行 `Get-FileHash .\Kangyou-Standalone-1.2.0-x64.exe -Algorithm SHA256`，与 [SHA-256 校验清单](checksums/SHA256SUMS-v1.2.0.txt) 中的值核对。
 
 </details>
 
-## 代码与 SQL
+| 登录角色 | 首次体验 |
+| --- | --- |
+| 患者 | 进入「康复训练」完成 10 题自评，查看游戏等级与推荐。选择游戏后可展开玩法说明。训练结束后，在「康复进度」按游戏查看记录。 |
+| 医生 | 进入「演示档案」查看 8 份只读示例和 48 场模拟训练。选择一人查看曲线与明细。另可在「患者中心」查看已授权的患者。 |
 
-- [C# 体验游戏逻辑](examples/Session.cs) 展示如何生成任务、避免重复计分、切换场景和生成示例记录。
-- [SQLite 训练分析](examples/preview.sql) 用临时表、约束和窗口函数计算同一编号、同一任务的命中率变化。首场没有上次结果，保留空值。
-- [离线曲线示例](examples/progress.html) 选取桌面应用的 SVG 绘图函数，使用模拟数据，下载后可直接在浏览器打开。
+摄像头任务需要相机权限。使用真实头环时，另需设备、驱动及配套的 HybridBCI 平台。可先在「设置」中选择已安装的平台，连接头环并打开在线采集。
 
-运行 `python -X utf8 examples/verify_preview.py` 可在内存中检查 8 个编号、48 场记录和 5 项汇总。样例使用 Python 标准库与 SQLite 3.25 或更新版本。
+游戏等级只用于选择游戏难度。临床分期由专业人员评估，演示数据仅供了解界面与流程。
+
+## 单独下载游戏
+
+**已安装单机版可跳过此节。** 只想单独运行某款游戏时，下载对应 ZIP 并完整解压，保留同目录的 `UnityPlayer.dll`、`*_Data` 和其他运行文件。若要保存个人训练记录，请从单机版的「康复训练」启动游戏。
+
+| 游戏 | 操作 | 下载 | 解压后运行 |
+| --- | --- | --- | --- |
+| 大臂时钟 | 抬臂对准刻度并保持 | [ZIP · 48 MB](https://github.com/YingNova/multimodal-bci-vr-rehab-demo/releases/download/v1.2.0/arm-skyclock-windows.zip) | `SkyClock Arm Rehab.exe` |
+| 前臂旋前旋后 | 跟随提示翻转手掌 | [ZIP · 125 MB](https://github.com/YingNova/multimodal-bci-vr-rehab-demo/releases/download/v1.2.0/forearm-rotation-windows.zip) | `XuanQianXuanHou.exe` |
+| 对指康复 | 按目标完成对指与握放 | [ZIP · 44 MB](https://github.com/YingNova/multimodal-bci-vr-rehab-demo/releases/download/v1.2.0/finger-hands-windows.zip) | `HandsRehab2.exe` |
+| 注意力与头动 | 通过头动控制航向、避障与穿环 | [ZIP · 81 MB](https://github.com/YingNova/multimodal-bci-vr-rehab-demo/releases/download/v1.2.0/brain-only-windows.zip) | `BrainRehab2.exe` |
+| 多模态融合 | 结合头环输入与上肢动作完成任务 | [ZIP · 116 MB](https://github.com/YingNova/multimodal-bci-vr-rehab-demo/releases/download/v1.2.0/spring-multimodal-bci-windows.zip) | `SpringRehab.exe` |
+
+GitHub 的 **Code → Download ZIP** 包含文档、媒体和示例代码。安装包与游戏运行文件请从上方链接或 [Releases](https://github.com/YingNova/multimodal-bci-vr-rehab-demo/releases/tag/v1.2.0) 下载。
 
 ## 界面截图
 
-以下展示设备接入版的实际界面。公开体验版使用上方的模拟交互。
+以下为桌面应用和 Unity 游戏实拍。左图展示 APP 的训练选择页，右图展示本次发布的单机版自评结果。
 
 | APP 2.14.2 · 推荐与玩法 | 单机版 1.2.0 · 等级结果 |
 | --- | --- |
@@ -102,7 +97,7 @@
 
 ## 演示视频
 
-点击播放器即可观看完整原型的早期演示。新版界面以本页截图为准。
+点击播放器即可观看早期演示。新版界面以本页截图为准。
 
 ### 桌面 APP 演示 · 29 秒
 
@@ -118,7 +113,7 @@ https://github.com/user-attachments/assets/a111d015-87f8-4511-97eb-310dc590f2ca
 
 ## 系统架构
 
-下图展示完整原型的功能关系。公开仓库提供训练截图、演示视频、测试汇总和数据分析示例。
+从单机版启动游戏后，应用将训练记录保存在当前电脑上。
 
 ```mermaid
 flowchart LR
@@ -126,9 +121,17 @@ flowchart LR
     Headband["脑机头环<br/>注意力与头动"] --> Games
     App["桌面 APP<br/>选任务、查看记录"] -->|启动训练| Games
     Games -->|写入训练事件与样本| Service["训练记录服务"]
-    Service -->|写入与查询| Storage["数据存储<br/>SQLite 单机版 / MySQL 版"]
+    Service -->|写入与查询| Storage["本地数据库<br/>SQLite"]
     Service -->|返回训练记录| App
 ```
+
+## 代码与 SQL
+
+- [C# 计分示例](examples/Session.cs) 沿用早期模拟版的任务，展示如何生成任务、避免重复计分、切换场景和生成示例记录。
+- [SQLite 训练分析](examples/preview.sql) 用临时表、约束和窗口函数计算同一编号、同一任务的命中率变化。首场没有上次结果，保留空值。
+- [离线曲线示例](examples/progress.html) 选取桌面应用的 SVG 绘图函数，使用模拟数据，下载后可直接在浏览器打开。
+
+运行 `python -X utf8 examples/verify_preview.py` 可在内存中检查 8 个编号、48 场记录和 5 项汇总。样例使用 Python 标准库与 SQLite 3.25 或更新版本。
 
 ## 运行数据示例
 
@@ -170,7 +173,7 @@ python -X utf8 examples/session_report.py
 | [`data/test-sample-counts.csv`](data/test-sample-counts.csv) | 按任务和相对时间汇总的测试写入数量 |
 | [`examples/session_report.py`](examples/session_report.py) | 读取 CSV、检查字段并运行汇总查询 |
 | [`examples/summary.sql`](examples/summary.sql) | 针对示例内存表的汇总查询 |
-| [examples/Session.cs](examples/Session.cs) | 五款体验游戏共用的模拟任务与计分代码 |
+| [examples/Session.cs](examples/Session.cs) | 早期模拟版的任务与计分示例 |
 | [examples/preview.sql](examples/preview.sql) · [数据验证](examples/verify_preview.py) | 合成数据与分组查询 |
 | [examples/progress.html](examples/progress.html) | 离线趋势图 |
-| [checksums/](checksums/) | 体验版发布文件校验值 |
+| [checksums/](checksums/) | 各版本发布文件的 SHA-256 校验值 |
