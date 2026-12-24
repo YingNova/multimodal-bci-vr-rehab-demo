@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>康游智创 · 训练记录示例</title>
+<style>
+body{font:16px/1.6 system-ui,sans-serif;background:#edf4fa;color:#102f50;padding:4vw}
+main{margin:auto;max-width:760px;border-radius:22px;padding:4vw;background:white}
+select{font:inherit;background:white;border:1px solid #c1cedf;padding:8px;border-radius:8px;color:inherit}
+svg{width:100%;margin:22px 0 0}text{font:11px sans-serif;fill:#526b89}
+p,.keys{color:#506680}i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px}
+</style>
+<main><strong>康游智创　/　模拟训练</strong><h1>六次任务记录</h1>
+<label>演示编号　<select id="cases"></select></label>
+<div id="graph"></div><p id="result"></p>
+<p>八组数据均为合成样例，任务命中次数不代表临床恢复程度。</p>
+</main>
+<script>
+'use strict';
+const records=[{"code": "DEMO-01", "game": "arm", "title": "大臂时钟", "total": 12, "success": [5, 6, 7, 8, 8, 10]}, {"code": "DEMO-02", "game": "forearm", "title": "前臂旋前旋后", "total": 20, "success": [11, 10, 14, 13, 16, 16]}, {"code": "DEMO-03", "game": "hand", "title": "对指康复", "total": 12, "success": [7, 6, 9, 8, 11, 9]}, {"code": "DEMO-04", "game": "brain", "title": "注意力与头动", "total": 10, "success": [5, 5, 6, 6, 8, 7]}, {"code": "DEMO-05", "game": "fusion", "title": "多模态融合", "total": 4, "success": [2, 2, 2, 3, 3, 3]}, {"code": "DEMO-06", "game": "arm", "title": "大臂时钟", "total": 12, "success": [5, 8, 7, 10, 8, 11]}, {"code": "DEMO-07", "game": "forearm", "title": "前臂旋前旋后", "total": 20, "success": [8, 11, 11, 14, 13, 17]}, {"code": "DEMO-08", "game": "hand", "title": "对指康复", "total": 12, "success": [7, 6, 8, 8, 9, 10]}];
+const html=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const empty=()=>'<p>暂无记录</p>';
+ const line=(title,labels,series,yMax)=>{
+   const vals=series.flatMap(s=>s[2].filter(Number.isFinite));
+   if(!vals.length)return empty('暂无可绘制的记录');
+   const high=yMax||Math.max(1,Math.ceil(Math.max(...vals)*1.08)), low=Math.min(0,...vals);
+   const W=560,H=202,x=i=>labels.length===1?285:48+i*476/(labels.length-1),y=v=>166-(v-low)*142/(high-low);
+   let out=`<svg class="trace" viewBox="0 0 ${W} ${H}" role="img" aria-label="${html(title)}">`;
+   for(let j=0;j<=4;j++){
+     const a=low+(high-low)*j/4;
+     out+=`<path stroke="#e7edf5" d="M46 ${y(a)}H526"/><text x="38" y="${y(a)+4}" text-anchor="end">${+a.toFixed(2)}</text>`;
+   }
+   series.forEach(([name,color,values])=>{
+     let path='',dot='',start=true;
+     values.forEach((a,i)=>{
+       if(!Number.isFinite(a)){start=true;return}
+       path+=(start?'M':'L')+x(i)+' '+y(a);start=false;
+       if(labels.length<50)dot+=`<circle cx="${x(i)}" cy="${y(a)}" r="4.5" stroke="white" stroke-width="1.4" fill="${color}"><title>${html(labels[i])} · ${name} ${+a.toFixed(4)}</title></circle>`;
+     });
+     out+=`<path d="${path}" fill="none" stroke="${color}" stroke-linejoin="round" stroke-width="2.8"/>${dot}`;
+   });
+   for(let i of new Set(Array.from({length:Math.min(6,labels.length)},(_,i)=>Math.round((labels.length-1)*i/Math.max(1,Math.min(5,labels.length-1))))))
+      out+=`<text x="${x(i)}" y="190" text-anchor="middle">${html(labels[i]).slice(0,11)}</text>`;
+   return out+'</svg><div class="keys">'+series.map(([a,c,b])=>b.some(Number.isFinite)?`<span><i style="background:${c}"></i>${a}</span>`:'').join('')+'</div>';
+ };
+
+const select=document.getElementById('cases');
+for(const p of records)select.add(new Option(p.code+' · '+p.title));
+function update(){
+  const p=records[select.selectedIndex];
+  const name=p.title+' · 成功次数';
+  document.getElementById('graph').innerHTML=line(name,p.success.map((_,i)=>'第'+(i+1)+'次'),[[name,'#136cc4',p.success]],p.total);
+  document.getElementById('result').textContent='每次目标 '+p.total+' 项，最近一次完成 '+p.success[5]+' 项。';
+}
+select.onchange=update;
+update();
+</script></html>
