@@ -109,7 +109,9 @@ https://github.com/user-attachments/assets/765cd917-97b1-40c8-932d-5c9057a4ff84
 
 大臂时钟、星空航行、夏日雨林、星光灯塔与深海破浪。
 
-https://github.com/user-attachments/assets/a111d015-87f8-4511-97eb-310dc590f2ca
+通过网盘分享的文件：展示视频.mp4
+链接: https://pan.baidu.com/s/1uFCUsyrFGWWK4FczPeOgsw?pwd=uv8y 提取码: uv8y 
+--来自百度网盘超级会员v1的分享
 
 ## 系统架构
 
