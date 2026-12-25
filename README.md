@@ -6,7 +6,7 @@
 
 **[下载 Windows 单机版 1.2.0 · 约 530 MB](https://github.com/YingNova/multimodal-bci-vr-rehab-demo/releases/download/v1.2.0/Kangyou-Standalone-1.2.0-x64.exe)**　·　[查看全部发布文件](https://github.com/YingNova/multimodal-bci-vr-rehab-demo/releases/tag/v1.2.0)
 
-安装包已包含桌面应用、SQLite 本地数据库和 **5 款原版 Unity 游戏**。完整安装只需下载这一个 EXE。**APP和游戏都要在英文目录下，否则MediaPipeUnity无法打开摄像头**__。
+安装包已包含桌面应用、SQLite 本地数据库和 **5 款原版 Unity 游戏**。完整安装只需下载这一个 EXE。_**APP和游戏都要在英文目录下，否则MediaPipeUnity无法打开摄像头**。_
 
 [安装与使用](#安装与使用) · [单独下载游戏](#单独下载游戏) · [界面截图](#界面截图) · [演示视频](#演示视频) · [系统架构](#系统架构) · [代码与 SQL](#代码与-sql)
 
